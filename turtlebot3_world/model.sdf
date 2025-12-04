@@ -1,0 +1,140 @@
+<sdf version='1.5'>
+  <model name='hex_cage'>
+    <static>1</static>
+
+    <link name='cage'>
+
+      <!-- overall wall height -->
+      <!-- H = 1.2 m, TurtleBot3 ~0.3 m high -->
+
+      <!-- ===== POSTS (solid wall between / at ends of doors) ===== -->
+      <!-- posts are 0.2 m thick in y, full height 1.2 m -->
+
+      <!-- left end post -->
+      <collision name="post0_collision">
+        <pose>0 -2.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </collision>
+      <visual name="post0_visual">
+        <pose>0 -2.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </visual>
+
+      <!-- middle posts -->
+      <collision name="post1_collision">
+        <pose>0 -1.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </collision>
+      <visual name="post1_visual">
+        <pose>0 -1.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </visual>
+
+      <collision name="post2_collision">
+        <pose>0 0.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </collision>
+      <visual name="post2_visual">
+        <pose>0 0.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </visual>
+
+      <collision name="post3_collision">
+        <pose>0 1.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </collision>
+      <visual name="post3_visual">
+        <pose>0 1.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </visual>
+
+      <!-- right end post -->
+      <collision name="post4_collision">
+        <pose>0 2.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </collision>
+      <visual name="post4_visual">
+        <pose>0 2.0 0.6 0 0 0</pose>
+        <geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+      </visual>
+
+
+      <!-- ===== DOOR HEADERS (tops above each opening) ===== -->
+      <!-- door width W = 0.8 m, centers at y = -1.5, -0.5, 0.5, 1.5 -->
+
+      <!-- Door heights (from floor): 0.4, 0.6, 0.8, 0.9 m -->
+      <!-- Wall height H = 1.2 m -->
+
+      <!-- Door 1: height 0.4 m -->
+      <collision name="door1_header_collision">
+        <pose>0 -1.5 0.8 0 0 0</pose> <!-- z = (1.2 + 0.4)/2 -->
+        <geometry><box><size>0.2 0.8 0.8</size></box></geometry> <!-- 1.2 - 0.4 -->
+      </collision>
+      <visual name="door1_header_visual">
+        <pose>0 -1.5 0.8 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.8</size></box></geometry>
+      </visual>
+
+      <!-- Door 2: height 0.6 m -->
+      <collision name="door2_header_collision">
+        <pose>0 -0.5 0.9 0 0 0</pose> <!-- z = (1.2 + 0.6)/2 -->
+        <geometry><box><size>0.2 0.8 0.6</size></box></geometry>
+      </collision>
+      <visual name="door2_header_visual">
+        <pose>0 -0.5 0.9 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.6</size></box></geometry>
+      </visual>
+
+      <!-- Door 3: height 0.8 m -->
+      <collision name="door3_header_collision">
+        <pose>0 0.5 1.0 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.4</size></box></geometry>
+      </collision>
+      <visual name="door3_header_visual">
+        <pose>0 0.5 1.0 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.4</size></box></geometry>
+      </visual>
+
+      <!-- Door 4: height 0.9 m -->
+      <collision name="door4_header_collision">
+        <pose>0 1.5 1.05 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.3</size></box></geometry>
+      </collision>
+      <visual name="door4_header_visual">
+        <pose>0 1.5 1.05 0 0 0</pose>
+        <geometry><box><size>0.2 0.8 0.3</size></box></geometry>
+      </visual>
+
+      <!-- ===============================
+           MAIN HEXAGON CAGE BODY
+           (KEPT EXACTLY AS BEFORE)
+           =============================== -->
+      <collision name='hex_body_collision'>
+        <pose>0 0 -0.3 0 0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <uri>model://turtlebot3_world/meshes/wall.dae</uri>
+            <scale>0.25 0.25 0.25</scale>
+          </mesh>
+        </geometry>
+      </collision>
+
+      <visual name='hex_body_visual'>
+        <pose>0 0 -0.3 0 0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <uri>model://turtlebot3_world/meshes/wall.dae</uri>
+            <scale>0.25 0.25 0.25</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/FlatBlack</name>
+          </script>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
